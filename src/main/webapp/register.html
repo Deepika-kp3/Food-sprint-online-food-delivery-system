@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Sprint | Register</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+overflow:hidden;
+}
+
+/*================ VIDEO =================*/
+
+.video-bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.60);
+z-index:-1;
+}
+
+/*================ CARD =================*/
+
+.container{
+
+width:480px;
+max-height:92vh;
+overflow-y:auto;
+
+background:rgba(18,18,18,.90);
+backdrop-filter:blur(15px);
+
+border:2px solid #ff3d4d;
+
+border-radius:25px;
+
+padding:40px;
+
+box-shadow:
+0 0 30px rgba(255,61,77,.45),
+0 15px 50px rgba(0,0,0,.65);
+
+animation:popup .7s;
+}
+
+@keyframes popup{
+
+from{
+
+opacity:0;
+transform:translateY(30px) scale(.9);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0) scale(1);
+
+}
+
+}
+
+.container::-webkit-scrollbar{
+
+width:6px;
+
+}
+
+.container::-webkit-scrollbar-thumb{
+
+background:#ff3d4d;
+border-radius:20px;
+
+}
+
+/*================ LOGO =================*/
+
+.logo{
+
+width:90px;
+height:90px;
+
+margin:auto;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(135deg,#ff3d4d,#ff7f50);
+
+font-size:40px;
+
+color:#fff;
+
+margin-bottom:15px;
+
+}
+
+h2{
+
+text-align:center;
+color:#fff;
+
+font-size:34px;
+
+margin-bottom:30px;
+
+}
+
+.group{
+
+margin-bottom:18px;
+
+}
+
+label{
+
+display:block;
+
+margin-bottom:8px;
+
+font-weight:600;
+
+color:#fff;
+
+}
+
+.input{
+
+display:flex;
+align-items:center;
+
+background:#222;
+
+border:1px solid #444;
+
+border-radius:12px;
+
+padding:0 15px;
+
+transition:.3s;
+
+}
+
+.input:focus-within{
+
+border-color:#ff3d4d;
+
+box-shadow:0 0 12px rgba(255,61,77,.35);
+
+}
+
+.input i{
+
+color:#bbb;
+
+font-size:17px;
+
+}
+
+.input input,
+.input textarea,
+.input select{
+
+width:100%;
+
+padding:14px;
+
+background:transparent;
+
+border:none;
+
+outline:none;
+
+font-size:15px;
+
+color:#fff;
+
+}
+
+textarea{
+
+resize:none;
+
+height:80px;
+
+}
+
+select option{
+
+color:#000;
+
+}
+button{
+
+width:100%;
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+background:linear-gradient(90deg,#ff3d4d,#ff7043);
+
+color:#fff;
+
+font-size:17px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+margin-top:10px;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 12px 25px rgba(255,61,77,.45);
+
+}
+
+.login{
+
+text-align:center;
+
+margin-top:20px;
+
+color:#ddd;
+
+}
+
+.login a{
+
+color:#ff5d6c;
+
+font-weight:600;
+
+text-decoration:none;
+
+}
+
+.login a:hover{
+
+text-decoration:underline;
+
+}
+
+.eye{
+
+cursor:pointer;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline class="video-bg">
+    <source src="videos/pizzavideo.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<div class="logo">
+<i class="fa-solid fa-burger"></i>
+</div>
+
+<h2>Create Account</h2>
+
+<div id="regErrorBanner" style="display:none;background:rgba(239,68,68,0.22);border:1px solid rgba(239,68,68,0.5);color:#fca5a5;padding:12px;border-radius:10px;font-size:13px;margin:15px 0;text-align:center;">
+    <span id="regErrorText"></span>
+</div>
+
+<form action="register" method="post">
+
+<div class="group">
+
+<label>Full Name</label>
+
+<div class="input">
+
+<i class="fa-solid fa-user"></i>
+
+<input
+type="text"
+name="name"
+placeholder="Enter your full name"
+required>
+
+</div>
+
+</div>
+
+<div class="group">
+
+<label>Email Address</label>
+
+<div class="input">
+
+<i class="fa-solid fa-envelope"></i>
+
+<input
+type="email"
+name="email"
+placeholder="Enter your email"
+required>
+
+</div>
+
+</div>
+
+<div class="group">
+
+<label>Password</label>
+
+<div class="input">
+
+<i class="fa-solid fa-lock"></i>
+
+<input
+type="password"
+id="password"
+name="password"
+placeholder="Create password"
+required>
+
+<i class="fa-solid fa-eye eye"
+onclick="togglePassword('password',this)"></i>
+
+</div>
+
+</div>
+
+<div class="group">
+
+<label>Confirm Password</label>
+
+<div class="input">
+
+<i class="fa-solid fa-lock"></i>
+
+<input
+type="password"
+id="confirmPassword"
+name="confirmPassword"
+placeholder="Confirm password"
+required>
+
+<i class="fa-solid fa-eye eye"
+onclick="togglePassword('confirmPassword',this)"></i>
+
+</div>
+
+</div>
+
+<div class="group">
+
+<label>Phone Number</label>
+
+<div class="input">
+
+<i class="fa-solid fa-phone"></i>
+
+<input
+type="tel"
+name="phone"
+placeholder="Enter mobile number">
+
+</div>
+
+</div>
+
+<div class="group">
+
+<label>Address</label>
+
+<div class="input">
+
+<i class="fa-solid fa-location-dot"></i>
+
+<textarea
+name="address"
+placeholder="Enter your address"></textarea>
+
+</div>
+
+</div>
+
+<div class="group">
+
+<label>Role</label>
+
+<div class="input">
+
+<i class="fa-solid fa-user-tag"></i>
+
+<select name="role" required>
+
+<option value="">Select Role</option>
+
+<option value="CUSTOMER">Customer</option>
+
+<option value="ADMIN">Admin</option>
+
+</select>
+
+</div>
+
+</div>
+
+<button type="submit">
+Register
+</button>
+
+<div class="login">
+
+Already have an account?
+
+<a href="login.html">
+Login
+</a>
+
+</div>
+</form>
+
+</div>
+
+<script>
+
+window.onload = function() {
+    const params = new URLSearchParams(window.location.search);
+    const err = params.get("error");
+    const banner = document.getElementById("regErrorBanner");
+    const text = document.getElementById("regErrorText");
+    if (err && banner && text) {
+        if (err === "mismatch") text.textContent = "⚠️ Passwords do not match. Please verify.";
+        else if (err === "exists") text.textContent = "⚠️ An account with this email/username already exists.";
+        else text.textContent = "⚠️ Registration failed. Please try again.";
+        banner.style.display = "block";
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+};
+
+function togglePassword(id, icon){
+
+    let input = document.getElementById(id);
+
+    if(input.type === "password"){
+
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+
+    }else{
+
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

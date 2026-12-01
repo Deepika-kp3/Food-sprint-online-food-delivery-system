@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Food Sprint | Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+--primary:#ff4a5a;
+--primary-dark:#e23744;
+--white:#fff;
+--glass:rgba(18,18,18,.72);
+
+}
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+
+}
+
+body{
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+height:100vh;
+
+overflow:hidden;
+
+background:#000;
+
+}
+
+/*==========================
+BACKGROUND VIDEO
+==========================*/
+
+.video-bg{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+z-index:-2;
+
+}
+
+.overlay{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,.60);
+
+z-index:-1;
+
+}
+
+/*==========================
+LOGIN CARD
+==========================*/
+
+.container{
+
+width:430px;
+
+padding:40px;
+
+border-radius:24px;
+
+background:rgba(20,20,20,.82);
+
+backdrop-filter:blur(18px);
+
+border:2px solid rgba(255,74,90,.45);
+
+box-shadow:
+
+0 0 30px rgba(255,74,90,.35),
+
+0 15px 45px rgba(0,0,0,.55);
+
+animation:popup .7s;
+
+position:relative;
+
+}
+
+@keyframes popup{
+
+0%{
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+100%{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+.logo{
+
+width:85px;
+height:85px;
+
+border-radius:50%;
+
+margin:auto;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:linear-gradient(135deg,#ff4a5a,#ff7043);
+
+color:#fff;
+
+font-size:38px;
+
+margin-bottom:15px;
+
+}
+
+.logo::before{
+
+content:"🍔";
+
+}
+
+h2{
+
+text-align:center;
+
+color:#fff;
+
+font-size:34px;
+
+margin-bottom:30px;
+
+font-weight:700;
+
+}
+
+.input-group{
+
+margin-bottom:22px;
+
+}
+
+label{
+
+display:block;
+
+color:#fff;
+
+margin-bottom:8px;
+
+font-weight:600;
+
+font-size:14px;
+
+}
+
+input{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+outline:none;
+
+border-radius:12px;
+
+background:#2b2b2b;
+
+color:#fff;
+
+font-size:15px;
+
+transition:.3s;
+
+}
+
+input:focus{
+
+background:#343434;
+
+box-shadow:0 0 12px rgba(255,74,90,.35);
+
+}
+.options{
+
+display:flex;
+
+justify-content:flex-end;
+
+margin-bottom:22px;
+
+}
+
+.options a{
+
+color:#ff6b7c;
+
+text-decoration:none;
+
+font-size:14px;
+
+font-weight:500;
+
+transition:.3s;
+
+}
+
+.options a:hover{
+
+color:#fff;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+background:linear-gradient(90deg,#ff4a5a,#ff7043);
+
+color:#fff;
+
+font-size:17px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+box-shadow:0 10px 20px rgba(255,74,90,.35);
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 15px 30px rgba(255,74,90,.45);
+
+}
+
+.register-link{
+
+margin-top:25px;
+
+text-align:center;
+
+color:#ddd;
+
+font-size:14px;
+
+}
+
+.register-link a{
+
+color:#ff6b7c;
+
+text-decoration:none;
+
+font-weight:600;
+
+}
+
+.register-link a:hover{
+
+text-decoration:underline;
+
+}
+
+#regSuccessModal{
+
+display:none;
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,.7);
+
+backdrop-filter:blur(8px);
+
+justify-content:center;
+
+align-items:center;
+
+z-index:9999;
+
+}
+
+.modal-content{
+
+background:#fff;
+
+width:380px;
+
+border-radius:20px;
+
+padding:35px;
+
+text-align:center;
+
+animation:popup .5s;
+
+}
+
+.modal-content h3{
+
+color:#2e7d32;
+
+margin-bottom:10px;
+
+}
+
+.modal-content p{
+
+color:#666;
+
+margin-bottom:20px;
+
+}
+
+.modal-btn{
+
+width:100%;
+
+padding:13px;
+
+border:none;
+
+border-radius:10px;
+
+background:#2e7d32;
+
+color:#fff;
+
+cursor:pointer;
+
+font-size:16px;
+
+}
+
+.modal-btn:hover{
+
+background:#1b5e20;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline class="video-bg">
+
+<source src="videos/login.mp4" type="video/mp4">
+
+</video>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<div class="logo"></div>
+
+<h2>Welcome Back</h2>
+
+<form action="login" method="post">
+
+<div class="input-group">
+
+<label>Username</label>
+
+<input
+type="text"
+name="name"
+placeholder="Enter username"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>Password</label>
+
+<input
+type="password"
+name="password"
+placeholder="Enter password"
+required>
+
+</div>
+
+<div class="options">
+
+<a href="forgotPassword.jsp">Forgot Password?</a>
+
+</div>
+
+<div id="loginErrorBanner" style="display:none;background:rgba(239,68,68,0.22);border:1px solid rgba(239,68,68,0.5);color:#fca5a5;padding:12px;border-radius:10px;font-size:13px;margin-bottom:18px;text-align:center;">
+    ⚠️ Invalid username or password. Please try again.
+</div>
+
+<button type="submit">
+
+Login
+
+</button>
+
+<div class="register-link">
+
+Don't have an account?
+
+<a href="register.html">
+
+Register
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+<!-- Password Reset Success Popup -->
+<div id="resetSuccessModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);justify-content:center;align-items:center;z-index:9999;">
+    <div class="modal-content">
+        <div style="font-size:60px;margin-bottom:15px;">🔐</div>
+        <h3 style="color:#ff4a5a;margin-bottom:10px;">Password Reset Successful!</h3>
+        <p style="color:#666;margin-bottom:20px;">Your password has been updated successfully. Please login to continue.</p>
+        <button class="modal-btn" style="background:#ff4a5a;" onclick="closeModal('resetSuccessModal')">Continue Login</button>
+    </div>
+</div>
+
+<!-- Registration Success Popup -->
+
+<div id="regSuccessModal">
+
+    <div class="modal-content">
+
+        <div style="font-size:60px;margin-bottom:15px;">
+            🎉
+        </div>
+
+        <h3>
+            Registration Successful!
+        </h3>
+
+        <p>
+            Your account has been created successfully.
+            Please login to continue.
+        </p>
+
+        <button class="modal-btn"
+                onclick="closeModal()">
+
+            Continue Login
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function closeModal(id){
+    if (id) {
+        document.getElementById(id).style.display="none";
+    } else {
+        document.getElementById("regSuccessModal").style.display="none";
+    }
+}
+function _unusedClose(){
+
+    document.getElementById("regSuccessModal").style.display="none";
+
+}
+
+window.onload=function(){
+
+    const params=new URLSearchParams(window.location.search);
+
+    if(params.get("registered")=="true"){
+        document.getElementById("regSuccessModal").style.display="flex";
+        window.history.replaceState({},document.title,window.location.pathname);
+    } else if(params.get("passwordReset")=="true"){
+        document.getElementById("resetSuccessModal").style.display="flex";
+        window.history.replaceState({},document.title,window.location.pathname);
+    } else if(params.get("error")=="invalid"){
+        const err = document.getElementById("loginErrorBanner");
+        if(err) err.style.display="block";
+        window.history.replaceState({},document.title,window.location.pathname);
+    }
+    if(false){
+
+        document.getElementById("regSuccessModal").style.display="flex";
+
+        window.history.replaceState({},document.title,window.location.pathname);
+
+    }
+
+};
+
+// Fade animation on inputs
+
+const inputs=document.querySelectorAll("input");
+
+inputs.forEach(input=>{
+
+    input.addEventListener("focus",()=>{
+
+        input.style.transform="scale(1.02)";
+
+    });
+
+    input.addEventListener("blur",()=>{
+
+        input.style.transform="scale(1)";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
